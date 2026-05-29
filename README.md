@@ -93,23 +93,26 @@ npm run dev
 
 ## Environment Variables
 
-Set these values to configure the backend and database connection:
+Configure the backend and database connection using environment variables or a local `.env` file.
+Do not store real credentials in source control.
+
+Example placeholders:
 
 ```powershell
-$env:KAG_DB_NAME = "KAG_proj"
-$env:KAG_DB_USER = "postgres"
-$env:KAG_DB_PASSWORD = "Hello@@HPE2025"
-$env:KAG_DB_HOST = "localhost"
-$env:KAG_DB_PORT = "5432"
-$env:KAG_API_HOST = "0.0.0.0"
-$env:KAG_API_PORT = "5000"
+$env:KAG_DB_NAME = "<database-name>"
+$env:KAG_DB_USER = "<database-user>"
+$env:KAG_DB_PASSWORD = "<database-password>"
+$env:KAG_DB_HOST = "<database-host>"
+$env:KAG_DB_PORT = "<database-port>"
+$env:KAG_API_HOST = "<api-host>"
+$env:KAG_API_PORT = "<api-port>"
 ```
 
-If Ollama is hosted elsewhere:
+If Ollama is hosted externally:
 
 ```powershell
-$env:OLLAMA_API_URL = "http://your-host:11434/api/generate"
-$env:OLLAMA_MODEL = "gemma:2b"
+$env:OLLAMA_API_URL = "http://<ollama-host>:11434/api/generate"
+$env:OLLAMA_MODEL = "<ollama-model>"
 ```
 
 ## AI Reporting
@@ -129,7 +132,7 @@ Generate a summary:
 Save output to a file:
 
 ```powershell
-.\.venv\Scripts\python.exe .\ollama.py --report --output compliance-report.txt
+.\.venv\Scripts\python.exe .\ollama.py --report --output <output-file>
 ```
 
 ## What’s Included
@@ -139,10 +142,3 @@ Save output to a file:
 - `backend/api.py`: REST API endpoints
 - `frontend/components/TransactionsTable.jsx`: analysis dashboard UI
 - `ai/ollama_report.py`: AI-driven compliance report generation
-
-## Next Step: Push to GitHub
-
-The repository is now ready for Git. I can finish the push once you provide either:
-
-1. your GitHub remote URL, or
-2. the GitHub repository name and owner.
